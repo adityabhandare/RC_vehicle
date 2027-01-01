@@ -14,7 +14,7 @@ Last updated: 1 January 2027
 | Control board | Suitable part found, not confirmed |
 | Steering servo | Suitable part found, not confirmed |
 | Motor and motor controller | Open, requirements set |
-| Temperature sensors | Planned, sensor type proposed |
+| Temperature sensors | Stick-on type chosen, exact part open |
 | Charger | Open |
 | Axles, bearings, pinion, screws | Open |
 | FPV camera | Open, optional |
@@ -68,7 +68,8 @@ These are requirements, not choices.
 | Part | Must match |
 |---|---|
 | Motor and controller set | See [Motor and controller set](#motor-and-controller-set) |
-| Temperature sensors | Three DS18B20 waterproof probes with 1 m cable, and one 4.7 kΩ resistor |
+| Temperature sensors | Three thin-film NTC thermistors, 10 kΩ at 25 °C, 1%, B value 3435 K, rated to at least 100 °C |
+| Sensor parts | Three 4.7 kΩ resistors (1%), three 100 nF ceramic capacitors, polyimide (Kapton) tape, thin two-core cable |
 | Charger | 2S LiPo balance charger with CE mark |
 | Motor pinion | 3.17 mm bore, module 0.8 or 32 DP, 12 to 15 teeth, steel |
 | Rear axle | M8 threaded rod, class 8.8 if available |
@@ -98,32 +99,59 @@ Three sensors measure the motor, the motor controller and the battery. The ESP32
 
 ### Sensor
 
-DS18B20 digital sensor in a 6 × 45 mm steel probe with a 1 m cable. According to its [datasheet](https://www.analog.com/en/products/ds18b20.html), it measures -55 to +125 °C and is accurate to ±0.5 °C between -10 and +85 °C. Several sensors can share one data pin, because each has its own address.
+Three thin-film NTC thermistors, 10 kΩ. These are flat sensors, less than 0.5 mm thick, that are taped directly onto the part. A thermistor is a resistor whose value falls as it gets warmer.
+
+The reference part is the [Semitec 103JT](https://xonstorage.blob.core.windows.net/pdf/semitec_103jt025_apr22_xonlink.pdf): -50 to +125 °C, 1% tolerance, B value 3435 K, electrically insulated film. Generic "MF55" sensors look the same, but their quality can vary.
+
+The **B value** describes how the resistance changes with temperature, and the program must use the value of the sensor that was bought. If a 3435 K sensor is read as 3950 K, a real 70 °C shows as about 63 °C.
+
+K-type thermocouples are the alternative. They cope with far higher temperatures, but each one needs its own amplifier board.
 
 ### Placement and limits
 
-| Location | How it is attached | Warn at | Stop motor at | Basis |
+| Location | Where to stick it | Warn at | Stop motor at | Basis |
 |---|---|---|---|---|
-| Motor | Along the metal can near the mount, with a thermal pad and heat-resistant tape or a clip, clear of the gears | 60 °C | 70 °C | The PETG mount softens at roughly 75 to 80 °C, before the motor itself is at risk |
-| Motor controller | Against the heatsink or case, without blocking the fan | 70 °C | 80 °C | Hobbywing says to stop using one of its [controllers](https://www.hobbywing.com/en/uploads/file/20231109/285dfb08a60eebbb987bd2379c88bd07.pdf) above 90 °C on the outside. Use the chosen controller's own limit if it is lower |
-| Battery | Flat against the hard case, held by the battery strap, never pierced or glued | 45 °C | 50 °C | Cautious choice. No discharge limit was found for this battery. Zeee's [charging limit](https://zeeebattery.com/pages/battery-safety-information) is 120 °F (about 49 °C) |
+| Motor | On the metal can near the mount, clear of the gears | 55 °C | 65 °C | The PETG mount softens at roughly 75 to 80 °C, before the motor itself is at risk |
+| Motor controller | On the case or the side of the heatsink, without covering the fan or fins | 65 °C | 75 °C | Hobbywing says to stop using one of its [controllers](https://www.hobbywing.com/en/uploads/file/20231109/285dfb08a60eebbb987bd2379c88bd07.pdf) above 90 °C on the outside. Use the chosen controller's own limit if it is lower |
+| Battery | On the flat side of the hard case | 45 °C | 50 °C | Cautious choice. No discharge limit was found for this battery. Zeee's [charging limit](https://zeeebattery.com/pages/battery-safety-information) is 120 °F (about 49 °C) |
 
-The probes measure the outside, so the inside is hotter and the reading lags behind. The limits are set low for that reason and should be adjusted after the first test drives.
+The sensors measure the surface, so the inside is hotter. The limits also leave room for the measuring error and should be adjusted after the first test drives.
+
+### Attaching the sensors
+
+1. Clean the surface with isopropyl alcohol and let it dry.
+2. Lay the sensor flat and cover it with polyimide tape. [3M's version](https://multimedia.3m.com/mws/media/136011O/3m-polyimide-film-tape-5413-tds.pdf) uses a silicone adhesive and is listed up to 260 °C. On the motor, wrap the tape once around the can.
+3. Fix the cable separately, 2 to 3 cm from the sensor, so that vibration does not pull on it.
+4. Do not clamp or press on the sensor head, and do not bend the leads within 7 mm of it.
+5. When soldering longer wires on, keep the heat away from the film and insulate both joints.
+
+Ordinary household tape is not suitable for the motor.
 
 ### Wiring
 
-Proposed pins on the 30-pin ESP32 board:
+Each sensor has its own pin and forms a voltage divider with one resistor:
+
+`3V3 -> 4.7 kΩ resistor -> ESP32 pin -> sensor -> GND`
+
+A 100 nF capacitor goes from each ESP32 pin to GND, close to the board. Thermistors have no polarity, so the two wires can be swapped.
 
 | Connection | ESP32 pin |
 |---|---|
-| Data wire of all three sensors | GPIO4 (D4) |
-| Supply of all three sensors (usually red) | 3V3 |
-| Ground of all three sensors (usually black, sometimes green) | GND |
-| 4.7 kΩ resistor, one in total | Between D4 and 3V3 |
+| Motor sensor | GPIO32 (D32) |
+| Motor controller sensor | GPIO33 (D33) |
+| Battery sensor | GPIO34 (D34) |
 | Steering servo signal | GPIO18 (D18) |
 | Motor controller signal | GPIO19 (D19) |
 
-Check the wire colours against the seller's page before connecting. These pins avoid the ESP32's [boot, flash and input-only pins](https://docs.espressif.com/projects/esp-idf/en/v5.3.3/esp32/api-reference/peripherals/gpio.html). Keep the sensor cables away from the three motor wires.
+The three sensor pins belong to the ESP32's [first analog converter](https://docs.espressif.com/projects/esp-idf/en/v5.3.3/esp32/api-reference/peripherals/gpio.html), which does not conflict with its Wi-Fi. Never connect these pins to 5 V or to the battery. Keep the sensor cables away from the three motor wires.
+
+### Accuracy
+
+Expect roughly ±3 to 4 °C at 50 to 70 °C. This is a calculation that assumes a 60 mV error in the ESP32's analog input, plus the sensor's own tolerance. It is enough for a warning, but not for precise measurements.
+
+- The program uses the chip's [factory calibration](https://docs.espressif.com/projects/esp-idf/en/v4.4.8/esp32/api-reference/peripherals/adc.html) and averages 64 readings.
+- The 4.7 kΩ resistor was chosen for the best accuracy near the limits. Readings below about 20 °C are less accurate.
+- Before the first drive, all three sensors should agree with a room thermometer to within about 4 °C.
 
 ### Behaviour
 
@@ -131,21 +159,33 @@ Check the wire colours against the seller's page before connecting. These pins a
 |---|---|---|
 | Normal | Drives normally | Green light |
 | Warning | Speed is reduced | Orange light and short vibration |
-| Too hot | Motor stops until the part is 10 °C below its warning limit, steering still works | Red light and long vibration |
-| Sensor missing or faulty | Crawling speed only | Flashing orange light |
+| Too hot | Motor stops until the part is 5 °C below its warning limit, steering still works | Red light and long vibration |
+| Sensor fault | Crawling speed only | Flashing orange light |
 
-[Bluepad32](https://bluepad32.readthedocs.io/en/latest/supported_gamepads/) supports the vibration and light of the PS5 controller. Temperatures are read about once per second in the background, so that reading them never delays the signal-loss cut-off.
+[Bluepad32](https://bluepad32.readthedocs.io/en/latest/supported_gamepads/) supports the vibration and light of the PS5 controller. Temperatures are read about once per second, and reading them must never delay the signal-loss cut-off.
+
+### Sensor faults
+
+| Fault | How the program notices | Reliability |
+|---|---|---|
+| Broken wire | Pin voltage above about 3.1 V | Good |
+| Short circuit | Pin voltage below about 0.1 V | Good |
+| Sensor came off but still works | Reading drops by more than 10 °C within 5 seconds, or the motor shows no warming after 2 minutes of driving | Limited, needs tuning |
+
+A sensor that has come off reads air temperature, which looks safe. Check by hand that all three are firmly attached before every drive.
 
 ### Limits of this system
 
 - Stopping the motor does not disconnect the battery. If something smokes or the battery swells, move away and only unplug it if that is safe.
 - The sensors do not work while the battery is charging outside the car.
+- The battery sensor must be moved when the two batteries are swapped, or each battery needs its own sensor and a small plug.
 - The motor controller's own overheating protection stays in use.
 
 ### Effect on the 3D design
 
-- A clip for the motor probe and one for the controller probe.
-- A shallow groove for the probe in the battery bay, about 6 mm deep, in addition to the battery's own space.
+- No clips or grooves are needed, because the sensors are flat. The battery bay needs about 1 mm of extra clearance.
+- An opening in the motor mount, so that the sensor and tape fit on the can.
+- Small anchor points for the cables near each sensor.
 - A cable channel from all three places to the ESP32, away from the gears and motor wires.
 
 ## Design targets

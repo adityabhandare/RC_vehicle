@@ -15,6 +15,7 @@ Last updated: 1 January 2027
 | Steering servo | Suitable part found, not confirmed |
 | Motor and motor controller | Open, requirements set |
 | Temperature sensors | Suitable part found, not confirmed |
+| Circuit and telemetry | Designed, not built |
 | Charger | Open |
 | Axles, bearings, pinion, screws | Open |
 | FPV camera | Open, optional |
@@ -58,7 +59,7 @@ Values come from the sellers' listings.
 
 | Part | Listing values | Note |
 |---|---|---|
-| ESP32 development board | 30 pins, USB-C, CH340, pins soldered | Must be the original ESP32, because the PS5 controller needs Bluetooth Classic. The S3 and C3 do not have it |
+| ESP32 development board | 30 pins, USB-C, CH340, pins soldered, pack of two. The second board is for telemetry | Must be the original ESP32, because the PS5 controller needs Bluetooth Classic. The S3 and C3 do not have it |
 | MF52D temperature sensors, pack of 10 | NTC bead, 1%, PVC wire, 5 with B value 3435 and 5 with 3950, €5.29 | Use three of the 10 kΩ, B 3435 ones. See [Temperature monitoring](#temperature-monitoring) |
 | 996R servo | 4.8 to 6 V, 13 kg·cm and 1.3 A stall at 6 V, 0.15 s/60°, 500 to 2500 µs | One is needed |
 
@@ -69,7 +70,7 @@ These are requirements, not choices.
 | Part | Must match |
 |---|---|
 | Motor and controller set | See [Motor and controller set](#motor-and-controller-set) |
-| Sensor parts | Three 4.7 kΩ resistors (1%), three 100 nF ceramic capacitors, small perfboard, polyimide (Kapton) tape, thermal paste, thin silicone wire, heat-shrink tube |
+| Sensor and telemetry parts | Resistors (1%): three 4.7 kΩ, one 100 kΩ, one 33 kΩ, one 1 kΩ. Four 100 nF ceramic capacitors, small perfboard, polyimide (Kapton) tape, thermal paste, thin silicone wire, heat-shrink tube |
 | Charger | 2S LiPo balance charger with CE mark |
 | Motor pinion | 3.17 mm bore, module 0.8 or 32 DP, 12 to 15 teeth, steel |
 | Rear axle | M8 threaded rod, class 8.8 if available |
@@ -92,6 +93,62 @@ No set has been chosen yet. It must meet these requirements:
 | Output for the board and servo (BEC) | 5 to 6 V, at least 3 A |
 
 "Sensorless" refers to the motor's position sensor. It has nothing to do with the temperature sensors below.
+
+## Circuit
+
+These diagrams are a design and have not been built yet. Dashed boxes are parts that have not been chosen.
+
+![Power and control wiring](circuit/circuit-1-power-and-control.svg)
+
+![Sensor board wiring](circuit/circuit-2-sensors.svg)
+
+| ESP32 board 1 pin | Connected to |
+|---|---|
+| VIN | 5 to 6 V output (BEC) of the motor controller |
+| GND | Shared minus of all parts |
+| 3V3 | Supply of the sensor board only |
+| D19 | Motor controller signal |
+| D18 | Steering servo signal |
+| D32, D33, D34 | Motor, motor controller and battery temperature |
+| D35 | Battery voltage |
+| D4 | Data to board 2, through a 1 kΩ resistor |
+| D27 | Kept free for an optional wheel speed sensor |
+
+- Unplug the battery before connecting USB. Espressif warns that [using two supplies at once](https://documentation.espressif.com/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html) can damage the board.
+- The large capacitor has a plus and a minus side. Connecting it the wrong way round destroys it.
+- The chosen motor controller's output must be 5 to 6 V. Measure it with a multimeter before connecting the ESP32.
+- Check the order of plus, minus and signal on the controller's cable before connecting it.
+
+## Telemetry
+
+Telemetry means seeing the car's live data on a phone and saving it for later.
+
+### How it works
+
+Board 1 drives the car and talks to the PS5 controller. Board 2 is the spare from the pack of two. It receives the data over one wire, stores it and opens its own Wi-Fi network. A phone joins that network and shows the data in its browser, so no app is needed.
+
+Two boards are used because each ESP32 has one radio. Espressif lists a [phone connected to the ESP32's Wi-Fi while Classic Bluetooth is connected](https://docs.espressif.com/projects/esp-idf/en/v5.3.3/esp32/api-guides/coexist.html) as supported but with unstable performance, and the PS5 controller uses Classic Bluetooth. The data wire goes only from board 1 to board 2, so board 2 sends no commands to the car.
+
+Board 2's Wi-Fi still uses the same 2.4 GHz band. The control range must be tested with board 2 switched on and off. If control gets worse, board 2 should only save data while driving and start its Wi-Fi once the car is parked.
+
+### Data
+
+| Value | Source | Extra part |
+|---|---|---|
+| Motor, controller and battery temperature | Sensor board | None |
+| Battery voltage | 100 kΩ and 33 kΩ resistors on D35 | Two resistors, one 100 nF capacitor |
+| Throttle, steering, signal losses, warnings | Program | None |
+| PS5 controller battery level | Program | None |
+| Speed and distance | Hall sensor and magnet on the rear axle, D27 | Optional, for later |
+
+The resistors reduce 8.4 V to about 2.1 V, which the ESP32 can measure. Without calibration the error can be about 0.25 V, so compare the reading with a multimeter once and correct it in the program.
+
+Proposed limits are a warning at 7.2 V and a motor stop at 6.8 V. The motor controller's own cut-off and the plug-in battery alarm stay in use.
+
+### Limits
+
+- Do not read the phone while driving. Warnings come through the PS5 controller's light and vibration. A second person can watch the phone.
+- Both boards and the servo share the motor controller's 5 to 6 V output. This is another reason to choose a controller with at least 3 A.
 
 ## Temperature monitoring
 
@@ -148,8 +205,8 @@ A 100 nF capacitor goes from each ESP32 pin to GND, close to the board. Thermist
 | Motor sensor | GPIO32 (D32) |
 | Motor controller sensor | GPIO33 (D33) |
 | Battery sensor | GPIO34 (D34) |
-| Steering servo signal | GPIO18 (D18) |
-| Motor controller signal | GPIO19 (D19) |
+
+The [circuit diagram](#circuit) shows all connections.
 
 The three sensor pins belong to the ESP32's [first analog converter](https://docs.espressif.com/projects/esp-idf/en/v5.3.3/esp32/api-reference/peripherals/gpio.html), which does not conflict with its Wi-Fi. Never connect these pins to 5 V or to the battery. Keep the sensor cables away from the three motor wires.
 

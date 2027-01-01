@@ -6,6 +6,14 @@ A rear-wheel-drive street car for smooth asphalt. Most parts are 3D printed, and
 
 Last updated: 1 January 2027
 
+## Scope
+
+**Now:** PS5 controller, temperature and battery voltage sensors, and video that is recorded on the car and watched afterwards.
+
+**Later:** live FPV video, a dedicated radio, live data on a phone and a wheel speed sensor.
+
+New features are added only if they cost little on top of what is already there.
+
 ## Status
 
 | Part | Status |
@@ -15,10 +23,11 @@ Last updated: 1 January 2027
 | Steering servo | Suitable part found, not confirmed |
 | Motor and motor controller | Open, requirements set |
 | Temperature sensors | Suitable part found, not confirmed |
-| Circuit and telemetry | Designed, not built |
+| Circuit | Designed, not built |
 | Charger | Open |
 | Axles, bearings, pinion, screws | Open |
-| FPV camera | Open, optional |
+| Camera for recorded video | Type proposed, not confirmed |
+| Live FPV and dedicated radio | Later |
 | 3D design | On hold until the parts are chosen |
 
 ## Fixed requirements
@@ -59,7 +68,7 @@ Values come from the sellers' listings.
 
 | Part | Listing values | Note |
 |---|---|---|
-| ESP32 development board | 30 pins, USB-C, CH340, pins soldered, pack of two. The second board is for telemetry | Must be the original ESP32, because the PS5 controller needs Bluetooth Classic. The S3 and C3 do not have it |
+| ESP32 development board | 30 pins, USB-C, CH340, pins soldered, pack of two. The second board is a spare | Must be the original ESP32, because the PS5 controller needs Bluetooth Classic. The S3 and C3 do not have it |
 | MF52D temperature sensors, pack of 10 | NTC bead, 1%, PVC wire, 5 with B value 3435 and 5 with 3950, €5.29 | Use three of the 10 kΩ, B 3435 ones. See [Temperature monitoring](#temperature-monitoring) |
 | 996R servo | 4.8 to 6 V, 13 kg·cm and 1.3 A stall at 6 V, 0.15 s/60°, 500 to 2500 µs | One is needed |
 
@@ -70,7 +79,7 @@ These are requirements, not choices.
 | Part | Must match |
 |---|---|
 | Motor and controller set | See [Motor and controller set](#motor-and-controller-set) |
-| Sensor and telemetry parts | Resistors (1%): three 4.7 kΩ, one 100 kΩ, one 33 kΩ, one 1 kΩ. Four 100 nF ceramic capacitors, small perfboard, polyimide (Kapton) tape, thermal paste, thin silicone wire, heat-shrink tube |
+| Sensor parts | Resistors (1%): three 4.7 kΩ, one 100 kΩ, one 33 kΩ. Four 100 nF ceramic capacitors, small perfboard, polyimide (Kapton) tape, thermal paste, thin silicone wire, heat-shrink tube |
 | Charger | 2S LiPo balance charger with CE mark |
 | Motor pinion | 3.17 mm bore, module 0.8 or 32 DP, 12 to 15 teeth, steel |
 | Rear axle | M8 threaded rod, class 8.8 if available |
@@ -102,7 +111,7 @@ These diagrams are a design and have not been built yet. Dashed boxes are parts 
 
 ![Sensor board wiring](circuit/circuit-2-sensors.svg)
 
-| ESP32 board 1 pin | Connected to |
+| ESP32 pin | Connected to |
 |---|---|
 | VIN | 5 to 6 V output (BEC) of the motor controller |
 | GND | Shared minus of all parts |
@@ -111,44 +120,50 @@ These diagrams are a design and have not been built yet. Dashed boxes are parts 
 | D18 | Steering servo signal |
 | D32, D33, D34 | Motor, motor controller and battery temperature |
 | D35 | Battery voltage |
-| D4 | Data to board 2, through a 1 kΩ resistor |
-| D27 | Kept free for an optional wheel speed sensor |
+
+The camera board is connected only to the 5 to 6 V output and GND.
 
 - Unplug the battery before connecting USB. Espressif warns that [using two supplies at once](https://documentation.espressif.com/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html) can damage the board.
 - The large capacitor has a plus and a minus side. Connecting it the wrong way round destroys it.
 - The chosen motor controller's output must be 5 to 6 V. Measure it with a multimeter before connecting the ESP32.
 - Check the order of plus, minus and signal on the controller's cable before connecting it.
 
-## Telemetry
+## Recorded video
 
-Telemetry means seeing the car's live data on a phone and saving it for later.
+The car records video to a microSD card. The card is read on a phone or computer afterwards. Do not drive by camera, because there is no live picture.
 
-### How it works
-
-Board 1 drives the car and talks to the PS5 controller. Board 2 is the spare from the pack of two. It receives the data over one wire, stores it and opens its own Wi-Fi network. A phone joins that network and shows the data in its browser, so no app is needed.
-
-Two boards are used because each ESP32 has one radio. Espressif lists a [phone connected to the ESP32's Wi-Fi while Classic Bluetooth is connected](https://docs.espressif.com/projects/esp-idf/en/v5.3.3/esp32/api-guides/coexist.html) as supported but with unstable performance, and the PS5 controller uses Classic Bluetooth. The data wire goes only from board 1 to board 2, so board 2 sends no commands to the car.
-
-Board 2's Wi-Fi still uses the same 2.4 GHz band. The control range must be tested with board 2 switched on and off. If control gets worse, board 2 should only save data while driving and start its Wi-Fi once the car is parked.
-
-### Data
-
-| Value | Source | Extra part |
+| Option | Added cost | Verdict |
 |---|---|---|
-| Motor, controller and battery temperature | Sensor board | None |
-| Battery voltage | 100 kΩ and 33 kΩ resistors on D35 | Two resistors, one 100 nF capacitor |
-| Throttle, steering, signal losses, warnings | Program | None |
-| PS5 controller battery level | Program | None |
-| Speed and distance | Hall sensor and magnet on the rear axle, D27 | Optional, for later |
+| ESP32-CAM board with a USB programmer and a 32 GB microSD card | About €18 | **Proposed.** Cheapest option to buy, small, powered by the car |
+| Mini camera with its own battery (SQ11 type) and a microSD card | About €23 | Simplest, with no wiring. Sold as 1080p at 15 fps or 720p at 30 fps |
+| Android phone in a printed holder | €0 | Probably the best picture, but adds roughly 200 g and can break in a crash |
 
-The resistors reduce 8.4 V to about 2.1 V, which the ESP32 can measure. Without calibration the error can be about 0.25 V, so compare the reading with a multimeter once and correct it in the program.
+Price basis: [ESP32-CAM with programmer](https://www.berrybase.de/en/berrybase-esp32-cam-dev-board-ov2640-kamera-usb-zu-seriell-modul-wifi-bt-usb) €9.90, out of stock on 1 January 2027, [mini camera](https://geizhals.de/sq11-mini-dv-camera-verschiedene-farben-a2432737.html) €16.49, and 32 GB cards from about €6 to €9. Shipping is not included.
+
+### ESP32-CAM setup
+
+- **Software:** the free [ESP32-CAM-VideoCam](https://github.com/jameszah/ESP32-CAM-Video-Recorder-junior) starts recording when it gets power.
+- **Picture:** its author reports 1280 × 720 at 12.5 frames per second or 800 × 600 at 25. Start with 800 × 600, because it looks smoother from a moving car.
+- **Storage:** about 1.5 GB per 30 minutes at that setting, so a 32 GB card holds roughly 10 hours.
+- **Wi-Fi off:** record without Wi-Fi, so that the camera does not disturb the PS5 controller.
+- **File length:** use files of one minute. Unplugging the battery leaves the last file incomplete.
+- **Mounting:** point it forward in a printed holder with soft TPU, because vibration blurs the picture.
+
+Expect simple picture quality without image stabilisation. Avoid filming recognisable people without their consent.
+
+## Sensor data
+
+- **While driving:** warnings come through the PS5 controller's light and vibration.
+- **Saved data:** the ESP32 keeps temperatures, battery voltage, throttle and signal losses in memory. It writes them to its own storage when the car stands still, so that saving never delays the controls.
+- **Afterwards:** once the car is parked and the PS5 controller is disconnected, the ESP32 can open its own Wi-Fi. A phone then shows the data in its browser.
+
+Wi-Fi stays off while driving. Each ESP32 has one radio, and Espressif lists a [phone connected to its Wi-Fi alongside Classic Bluetooth](https://docs.espressif.com/projects/esp-idf/en/v5.3.3/esp32/api-guides/coexist.html) as supported but with unstable performance. The second ESP32 board is a spare and could send live data later.
+
+### Battery voltage
+
+A 100 kΩ and a 33 kΩ resistor reduce 8.4 V to about 2.1 V, which the ESP32 can measure. Without calibration the error can be about 0.25 V, so compare the reading with a multimeter once and correct it in the program.
 
 Proposed limits are a warning at 7.2 V and a motor stop at 6.8 V. The motor controller's own cut-off and the plug-in battery alarm stay in use.
-
-### Limits
-
-- Do not read the phone while driving. Warnings come through the PS5 controller's light and vibration. A second person can watch the phone.
-- Both boards and the servo share the motor controller's 5 to 6 V output. This is another reason to choose a controller with at least 3 A.
 
 ## Temperature monitoring
 
@@ -251,6 +266,7 @@ A sensor that has come off reads air temperature, which looks safe. Check by han
 - A pocket about 5 mm deep for the bead in the battery bay, so that the battery does not press on it. A flat film sensor would need only about 1 mm.
 - An opening of about 6 mm in the motor mount, so that the bead and tape fit on the can.
 - Small anchor points for the cables near each sensor.
+- A forward-facing camera holder with soft TPU and access to the microSD card.
 - A cable channel from all three places to the ESP32, away from the gears and motor wires.
 
 ## Design targets

@@ -14,7 +14,7 @@ Last updated: 1 January 2027
 | Control board | Suitable part found, not confirmed |
 | Steering servo | Suitable part found, not confirmed |
 | Motor and motor controller | Open, requirements set |
-| Temperature sensors | Stick-on type chosen, exact part open |
+| Temperature sensors | Suitable part found, not confirmed |
 | Charger | Open |
 | Axles, bearings, pinion, screws | Open |
 | FPV camera | Open, optional |
@@ -59,6 +59,7 @@ Values come from the sellers' listings.
 | Part | Listing values | Note |
 |---|---|---|
 | ESP32 development board | 30 pins, USB-C, CH340, pins soldered | Must be the original ESP32, because the PS5 controller needs Bluetooth Classic. The S3 and C3 do not have it |
+| MF52D temperature sensors, pack of 10 | NTC bead, 1%, PVC wire, 5 with B value 3435 and 5 with 3950, €5.29 | Use three of the 10 kΩ, B 3435 ones. See [Temperature monitoring](#temperature-monitoring) |
 | 996R servo | 4.8 to 6 V, 13 kg·cm and 1.3 A stall at 6 V, 0.15 s/60°, 500 to 2500 µs | One is needed |
 
 ## Open parts
@@ -68,8 +69,7 @@ These are requirements, not choices.
 | Part | Must match |
 |---|---|
 | Motor and controller set | See [Motor and controller set](#motor-and-controller-set) |
-| Temperature sensors | Three thin-film NTC thermistors, 10 kΩ at 25 °C, 1%, B value 3435 K, rated to at least 100 °C |
-| Sensor parts | Three 4.7 kΩ resistors (1%), three 100 nF ceramic capacitors, polyimide (Kapton) tape, thin two-core cable |
+| Sensor parts | Three 4.7 kΩ resistors (1%), three 100 nF ceramic capacitors, small perfboard, polyimide (Kapton) tape, thermal paste, thin silicone wire, heat-shrink tube |
 | Charger | 2S LiPo balance charger with CE mark |
 | Motor pinion | 3.17 mm bore, module 0.8 or 32 DP, 12 to 15 teeth, steel |
 | Rear axle | M8 threaded rod, class 8.8 if available |
@@ -99,9 +99,16 @@ Three sensors measure the motor, the motor controller and the battery. The ESP32
 
 ### Sensor
 
-Three thin-film NTC thermistors, 10 kΩ. These are flat sensors, less than 0.5 mm thick, that are taped directly onto the part. A thermistor is a resistor whose value falls as it gets warmer.
+Three small NTC thermistors, 10 kΩ at 25 °C, taped directly onto the parts. A thermistor is a resistor whose value falls as it gets warmer.
 
-The reference part is the [Semitec 103JT](https://xonstorage.blob.core.windows.net/pdf/semitec_103jt025_apr22_xonlink.pdf): -50 to +125 °C, 1% tolerance, B value 3435 K, electrically insulated film. Generic "MF55" sensors look the same, but their quality can vary.
+| Type | Verdict |
+|---|---|
+| MF52D bead with PVC wire | Suitable part found. It is cheap and already has insulated wires. The bead is [about 3.5 mm thick](https://www.mcnicsensor.com/10k-b3435-mf52d-ntc-thermistor-datasheet/), so it touches the surface less well and reacts more slowly than a flat film |
+| Flat film, such as MF55 or the [Semitec 103JT](https://xonstorage.blob.core.windows.net/pdf/semitec_103jt025_apr22_xonlink.pdf) | Also works, with better contact. Its bare leads are more delicate |
+
+Manufacturers give different upper limits for MF52D sensors, [105 °C](https://www.mcnicsensor.com/mf52d-epoxy-ntc-thermistor/) being the lowest found. The seller's own limit was not visible. All stop limits below stay well under that.
+
+The mixed pack probably contains 10 kΩ sensors with B 3435 and 100 kΩ sensors with B 3950. Check each one with a multimeter at room temperature: about 10 kΩ is right, and about 100 kΩ is the wrong type. If all ten show 10 kΩ and are not labelled, hold the bead in ice water and keep the bare wire ends dry. B 3435 shows about 29 kΩ, and B 3950 about 34 kΩ.
 
 The **B value** describes how the resistance changes with temperature, and the program must use the value of the sensor that was bought. If a 3435 K sensor is read as 3950 K, a real 70 °C shows as about 63 °C.
 
@@ -111,19 +118,20 @@ K-type thermocouples are the alternative. They cope with far higher temperatures
 
 | Location | Where to stick it | Warn at | Stop motor at | Basis |
 |---|---|---|---|---|
-| Motor | On the metal can near the mount, clear of the gears | 55 °C | 65 °C | The PETG mount softens at roughly 75 to 80 °C, before the motor itself is at risk |
+| Motor | On the metal can near the mount, clear of the gears | 50 °C | 60 °C | The PETG mount softens at roughly 75 to 80 °C, before the motor itself is at risk |
 | Motor controller | On the case or the side of the heatsink, without covering the fan or fins | 65 °C | 75 °C | Hobbywing says to stop using one of its [controllers](https://www.hobbywing.com/en/uploads/file/20231109/285dfb08a60eebbb987bd2379c88bd07.pdf) above 90 °C on the outside. Use the chosen controller's own limit if it is lower |
 | Battery | On the flat side of the hard case | 45 °C | 50 °C | Cautious choice. No discharge limit was found for this battery. Zeee's [charging limit](https://zeeebattery.com/pages/battery-safety-information) is 120 °F (about 49 °C) |
 
-The sensors measure the surface, so the inside is hotter. The limits also leave room for the measuring error and should be adjusted after the first test drives.
+The sensors measure the surface, so the inside is hotter. A bead can also read a few degrees below the surface it touches. The limits leave room for both and should be adjusted after the first test drives.
 
 ### Attaching the sensors
 
 1. Clean the surface with isopropyl alcohol and let it dry.
-2. Lay the sensor flat and cover it with polyimide tape. [3M's version](https://multimedia.3m.com/mws/media/136011O/3m-polyimide-film-tape-5413-tds.pdf) uses a silicone adhesive and is listed up to 260 °C. On the motor, wrap the tape once around the can.
-3. Fix the cable separately, 2 to 3 cm from the sensor, so that vibration does not pull on it.
-4. Do not clamp or press on the sensor head, and do not bend the leads within 7 mm of it.
-5. When soldering longer wires on, keep the heat away from the film and insulate both joints.
+2. Put a small dab of thermal paste under the bead, lay the sensor flat and cover it with polyimide tape. Keep the paste off the area where the tape sticks. [3M's version](https://multimedia.3m.com/mws/media/136011O/3m-polyimide-film-tape-5413-tds.pdf) uses a silicone adhesive and is listed up to 260 °C. On the motor, wrap the tape once around the can.
+3. Lead the PVC wire away from the motor rather than along the can, because PVC softens when hot.
+4. Fix the cable separately, 2 to 3 cm from the sensor, so that vibration does not pull on it.
+5. Do not clamp the sensor head or bend the wires right next to it.
+6. When soldering longer wires on, use silicone wire and insulate both joints with heat-shrink tube.
 
 Ordinary household tape is not suitable for the motor.
 
@@ -183,8 +191,8 @@ A sensor that has come off reads air temperature, which looks safe. Check by han
 
 ### Effect on the 3D design
 
-- No clips or grooves are needed, because the sensors are flat. The battery bay needs about 1 mm of extra clearance.
-- An opening in the motor mount, so that the sensor and tape fit on the can.
+- A pocket about 5 mm deep for the bead in the battery bay, so that the battery does not press on it. A flat film sensor would need only about 1 mm.
+- An opening of about 6 mm in the motor mount, so that the bead and tape fit on the can.
 - Small anchor points for the cables near each sensor.
 - A cable channel from all three places to the ESP32, away from the gears and motor wires.
 

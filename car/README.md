@@ -1,6 +1,6 @@
 # RC car
 
-A low-budget RC car for smooth asphalt, driven with a PS5 controller. This file lists only decisions that have been made.
+A low-budget RC car for smooth asphalt, driven with a PS5 controller. This file lists only decisions that have been made, plus the current circuit draft.
 
 ## Design decisions
 
@@ -33,3 +33,13 @@ Zeee 2S LiPo with a hard case, sold as a pack of two. The values come from the s
 | Size | 138 × 47 × 25 mm |
 | Weight | 279 g |
 | Plug | T-plug |
+
+## Circuit
+
+This is a working draft and has not been built or tested. Of the parts shown, only the battery is chosen. The others, and the pins and component values, can still change.
+
+![Power and control wiring](circuit/circuit-1-power-and-control.svg)
+
+![Sensor board wiring](circuit/circuit-2-sensors.svg)
+
+Unplug the battery before connecting USB.

@@ -26,7 +26,7 @@ New features are added only if they cost little on top of what is already there.
 | Circuit | Designed, not built |
 | Charger | Open |
 | Axles, bearings, pinion, screws | Open |
-| Camera for recorded video | Type proposed, not confirmed |
+| Camera for recorded video | Open, options being compared |
 | Live FPV and dedicated radio | Later |
 | 3D design | On hold until the parts are chosen |
 
@@ -130,15 +130,25 @@ The camera board is connected only to the 5 to 6 V output and GND.
 
 ## Recorded video
 
-The car records video to a microSD card. The card is read on a phone or computer afterwards. Do not drive by camera, because there is no live picture.
+The video is recorded and watched afterwards. No option has been chosen yet. The car is not meant to be driven by camera.
 
 | Option | Added cost | Verdict |
 |---|---|---|
-| ESP32-CAM board with a USB programmer and a 32 GB microSD card | About €18 | **Proposed.** Cheapest option to buy, small, powered by the car |
+| ESP32-CAM board with a USB programmer and a 32 GB microSD card | About €18 | Proposed. Cheapest option to buy, small, powered by the car |
+| Analog 5.8 GHz camera on the car and a USB receiver on an Android phone | About €65 | Being considered. The phone shows the picture live and an app records it. Could be reused for live FPV later |
 | Mini camera with its own battery (SQ11 type) and a microSD card | About €23 | Simplest, with no wiring. Sold as 1080p at 15 fps or 720p at 30 fps |
 | Android phone in a printed holder | €0 | Probably the best picture, but adds roughly 200 g and can break in a crash |
 
-Price basis: [ESP32-CAM with programmer](https://www.berrybase.de/en/berrybase-esp32-cam-dev-board-ov2640-kamera-usb-zu-seriell-modul-wifi-bt-usb) €9.90, out of stock on 1 January 2027, [mini camera](https://geizhals.de/sq11-mini-dv-camera-verschiedene-farben-a2432737.html) €16.49, and 32 GB cards from about €6 to €9. Shipping is not included.
+Price basis: [ESP32-CAM with programmer](https://www.berrybase.de/en/berrybase-esp32-cam-dev-board-ov2640-kamera-usb-zu-seriell-modul-wifi-bt-usb) €9.90, out of stock on 1 January 2027, [mini camera](https://geizhals.de/sq11-mini-dv-camera-verschiedene-farben-a2432737.html) €16.49, and 32 GB cards from about €6 to €9. The analog option is an estimate for the camera (€32), a 5 V converter (€5) and the receiver (€27). Shipping is not included.
+
+### Analog camera and USB receiver
+
+- **Phone:** the receiver needs an Android phone that supports USB OTG.
+- **Recording:** the video is saved on the phone, so it has gaps wherever the radio link drops out.
+- **Power:** most of these cameras need 5 V. Use a separate 5 V converter on the battery, and never connect the camera straight to the battery.
+- **Legal limit:** Germany allows [at most 25 mW EIRP from 5725 to 5875 MHz](https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Frequenzen/Allgemeinzuteilungen/_DL/vfg91_2025.pdf?__blob=publicationFile&v=3) without an individual licence. Choose a camera with a 25 mW setting and a CE mark.
+
+The circuit diagram shows the ESP32-CAM. It must be changed if this option is chosen.
 
 ### ESP32-CAM setup
 

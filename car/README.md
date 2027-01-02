@@ -11,6 +11,7 @@ A low-budget RC car with suspension and adjustable ride height, driven with a PS
 | Electronics | Should carry over to the drone where possible |
 | Driving surface | Not limited to asphalt |
 | Drive | Rear-wheel drive |
+| Drivetrain | Driveshafts and differential are self-designed and 3D printed |
 | Suspension | Yes, for smoother and safer driving |
 | Ride height | Adjustable by hand for now |
 | Design approach | Choose parts that can be bought first, then design the car around their real sizes |
@@ -49,6 +50,30 @@ SkyRC B6neo 2, already bought. It is powered by an existing 100 W USB-C charger.
 | Maximum charge current | 15 A |
 | Connection to the battery | XT60-to-T-plug adapter |
 
+### Motor
+
+550 brushed motor. The values come from the seller's listing.
+
+| Property | Value |
+|---|---|
+| Turns | 21T |
+| Shaft | 3.17 mm |
+
+### Motor controller (ESC)
+
+Hobbywing QuicRun 1060 for brushed motors, T-plug version. The values come from [Hobbywing](https://hobbywing.com/en/products/quicrun-wp-1060-brushed55), except the battery plug, which comes from the seller's listing.
+
+| Property | Value |
+|---|---|
+| Continuous current | 60 A |
+| Battery | 2S to 3S LiPo |
+| Motor limit on 2S | 540 or 550 size, 12T or more |
+| Output for the ESP32 and servo | 6 V, 3 A |
+| Battery plug | T-plug |
+| Motor connectors | 4 mm bullet sockets |
+| Size | 36.5 × 32 × 18 mm |
+| Weight | 39 g |
+
 ### Wheels
 
 Pxyelec 1:10 off-road buggy wheels, a set of four tyres with rims. The front and rear wheels have different widths. The values come from the seller's listing.
@@ -63,7 +88,7 @@ Pxyelec 1:10 off-road buggy wheels, a set of four tyres with rims. The front and
 
 ## Circuit
 
-This is a working draft and has not been built or tested. Of the parts shown, only the battery is chosen. The others, and the pins and component values, can still change.
+This is a working draft and has not been built or tested. Of the parts shown, only the battery, motor and ESC are chosen. The others, and the pins and component values, can still change.
 
 ![Power and control wiring](circuit/circuit-1-power-and-control.svg)
 

@@ -34,6 +34,18 @@ Zeee 2S LiPo with a hard case, sold as a pack of two. The values come from the s
 | Weight | 279 g |
 | Plug | T-plug |
 
+### Charger
+
+SkyRC B6neo 2, grey (SK100225-02). It is powered by an existing 100 W USB-C charger. The values come from a shop listing.
+
+| Property | Value |
+|---|---|
+| Batteries | LiPo, 1S to 6S |
+| Maximum power over USB-C | 80 W |
+| Maximum power over the DC input | 300 W |
+| Maximum charge current | 15 A |
+| Connection to the battery | XT60-to-T-plug adapter |
+
 ## Circuit
 
 This is a working draft and has not been built or tested. Of the parts shown, only the battery is chosen. The others, and the pins and component values, can still change.

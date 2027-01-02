@@ -10,6 +10,7 @@ A low-budget RC car with suspension and adjustable ride height, driven with a PS
 | Cost | Low budget. New features are added only if they cost little extra |
 | Electronics | Should carry over to the drone where possible |
 | Driving surface | Not limited to asphalt |
+| Drive | Rear-wheel drive |
 | Suspension | Yes, for smoother and safer driving |
 | Ride height | Adjustable by hand for now |
 | Design approach | Choose parts that can be bought first, then design the car around their real sizes |
@@ -47,6 +48,18 @@ SkyRC B6neo 2, already bought. It is powered by an existing 100 W USB-C charger.
 | Maximum power over the DC input | 300 W |
 | Maximum charge current | 15 A |
 | Connection to the battery | XT60-to-T-plug adapter |
+
+### Wheels
+
+Pxyelec 1:10 off-road buggy wheels, a set of four tyres with rims. The front and rear wheels have different widths. The values come from the seller's listing.
+
+| Property | Value |
+|---|---|
+| Diameter | 90 mm |
+| Width, front | 34 mm |
+| Width, rear | 41 mm |
+| Mount | 12 mm hex |
+| Axle hole | 4 mm |
 
 ## Circuit
 

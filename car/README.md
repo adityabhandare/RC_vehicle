@@ -25,6 +25,8 @@ A dedicated radio is planned for later.
 
 ## Chosen parts
 
+The [parts inventory](inventory.md) lists every part and whether it has been bought.
+
 ### Battery
 
 Zeee 2S LiPo with a hard case, sold as a pack of two. The values come from the seller's listing.

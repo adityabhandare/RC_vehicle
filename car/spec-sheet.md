@@ -10,7 +10,7 @@ Values come from the sellers' listings unless a source is linked. Values marked 
 |---|---|---|
 | [Battery](#battery) | Zeee 2S LiPo, hard case | 7.4 V, 6200 mAh, T-plug |
 | [Battery charger](#battery-charger) | SkyRC B6neo 2 | 1S to 6S, 80 W over USB-C |
-| [Motor](#motor) | 550 brushed, 21T | 91 W maximum output, 12,900 rpm unloaded |
+| [Motor](#motor) | Tamiya 54358 RS-540 Torque Tuned | Brushed, 25T, 16,000 rpm, 10 A |
 | [Motor controller (ESC)](#motor-controller-esc) | Hobbywing QuicRun 1060, T-plug version | 60 A, 2S to 3S, 6 V 3 A output |
 | [Wheels](#wheels) | Pxyelec 1:10 buggy set | 90 mm, 12 mm hex |
 | [Ball bearings](#ball-bearings) | MR105 | 5 × 10 × 4 mm |
@@ -27,7 +27,8 @@ Values come from the sellers' listings unless a source is linked. Values marked 
 | Charger and battery | The battery has a T-plug. The charger's output is probably XT60, but no source for this model confirms it | Check the charger's output, then buy the matching adapter |
 | Charger and battery balance plug | The type of balance plug is not confirmed on either side | Compare both when they arrive |
 | Motor and ESC plugs | The ESC has 4 mm sockets. The size of the motor's plugs is not known | Compare them, and solder on 4 mm plugs if needed |
-| Motor and 3S batteries | The ESC accepts 3S, but the motor is rated for 8.4 V at most | Use 2S batteries only |
+| Motor and full battery | A full 2S battery has 8.4 V. Tamiya Germany allows that, but Tamiya Japan gives 7.2 V as the upper limit | Limit full throttle in the program, and check the motor's temperature on the first drives |
+| Motor and 3S batteries | The ESC accepts 3S, but the voltage is too high for the motor | Use 2S batteries only |
 | ESC and LiPo battery | The ESC has a jumper for the battery type | Set it to LiPo before the first drive |
 
 ### Fits
@@ -35,8 +36,7 @@ Values come from the sellers' listings unless a source is linked. Values marked 
 | Parts | Why |
 |---|---|
 | Battery and ESC | Both have a T-plug, and the ESC accepts 2S |
-| Battery and motor | A full 2S battery has 8.4 V, which is the motor's upper limit |
-| Motor and ESC | The ESC allows 550 motors from 12T on 2S. The motor's blocked current is 48.3 A, or about 55 A on a full battery (calculated). The ESC is rated for 60 A |
+| Motor and ESC | The ESC allows 540 motors from 12T on 2S, and this is a 540 motor with 25T. It draws 10 A at the recommended load, and the ESC is rated for 60 A |
 | Charger and battery | Charging at 6.2 A, the battery's 1C rate, needs about 52 W (calculated). The charger can use up to 80 W over USB-C |
 | Screws and inserts | Both are M3 |
 
@@ -46,6 +46,7 @@ Values come from the sellers' listings unless a source is linked. Values marked 
 |---|---|
 | ESP32 board | An original ESP32, not an S3 or C3, which work with only some controllers ([Bluepad32](https://github.com/ricardoquesada/bluepad32)). Its supply input must accept the ESC's 6 V |
 | Servo | Must run on 6 V. Together, the servo, ESP32 and other electronics may draw 3 A at most |
+| Motor pinion | A hole for the motor's 3.2 mm shaft, often sold as 3.17 mm. The shaft is only 9 mm long, so the motor mount must be thin there |
 | Wheel hexes | 12 mm, with a hole that fits the axle |
 
 ## Battery
@@ -77,28 +78,30 @@ SkyRC B6neo 2, powered by an existing 100 W USB-C charger. Source: [Robitronic](
 
 ## Motor
 
-550 brushed motor, 21T.
+Tamiya 54358 RS-540 Torque Tuned, a brushed motor. Sources: [Tamiya Germany](https://tamiya.de/tamiya_en/spare-parts-accessories/rc-motors/e-motor-rs-540-torque-turned-300054358-en.html) and [Tamiya Japan](https://tamiya.com/japan/products/54358/index.html).
 
 | Property | Value |
 |---|---|
-| Voltage | 6 to 8.4 V |
-| Temperature range | −10 to 65 °C |
-| Shaft | 3.17 mm |
-| Recommended ESC | 60 A |
-| Intended use | 1:10 crawler |
+| Turns | 25T |
+| Voltage | 6.6 to 7.2 V (Tamiya Japan), 6.6 to 8.4 V (Tamiya Germany) |
+| Diameter | 35 mm |
+| Overall length | 57 mm |
+| Shaft | 3.2 mm thick, 9 mm long from the bearing |
 
-| | No load | Best efficiency | Maximum power | Blocked |
-|---|---|---|---|---|
-| Current | 1.0 A | 7 A | 24.7 A | 48.3 A |
-| Speed | 12,900 rpm | 11,300 rpm | 6,450 rpm | 0 rpm |
-| Torque | – | 350 g·cm (0.034 Nm) | 1,370 g·cm (0.134 Nm) | 2,370 g·cm (0.232 Nm) |
-| Power output | 0 W | 40 W | 91 W | 0 W |
-| Efficiency | – | 77 % | 49.5 % | 0 % |
-| Power consumption (calculated) | 7 W | 52 W | 183 W | 357 W |
+At the recommended load, with 7.2 V:
 
-The seller does not state the test voltage. The figures match 7.4 V, which the calculated row uses. At maximum power, about half of the power becomes heat. A blocked motor turns all of it into heat, so stop the motor at once if the wheels are stuck.
+| Property | Value |
+|---|---|
+| Speed | 16,000 rpm |
+| Torque | 30 mNm |
+| Current | 10 A |
+| Power output (calculated) | 50 W |
+| Power consumption (calculated) | 72 W |
+| Efficiency (calculated) | 70 % |
 
-Not listed: length, weight, mounting holes and plug size.
+Tamiya Germany calls the 16,000 rpm an idle speed, while Tamiya Japan gives it for the recommended load. If it is the idle speed, the real power output is lower than 50 W.
+
+Not listed: weight, mounting holes, plug size, temperature limit, maximum power and blocked current. Stop the motor at once if the wheels are stuck, because a blocked motor turns all its power into heat.
 
 ## Motor controller (ESC)
 

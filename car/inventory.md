@@ -14,7 +14,7 @@ Parts for the [RC car](README.md) that are owned, bought or chosen.
 | Battery charger | SkyRC B6neo 2 | 1 | Bought |
 | Charger adapter | XT60 to T-plug | 1 | Chosen |
 | Battery | Zeee 2S LiPo, 6200 mAh, T-plug | 2 | Chosen |
-| Motor | 550 brushed, 21T, 3.17 mm shaft | 1 | Chosen |
+| Motor | Tamiya 54358 RS-540 Torque Tuned, brushed, 25T | 1 | Chosen |
 | Motor controller (ESC) | Hobbywing QuicRun 1060, T-plug version | 1 | Chosen |
 | Wheels | Pxyelec 1:10 buggy set, 90 mm, 12 mm hex | 4 | Chosen |
 | Ball bearings | MR105, 5 × 10 × 4 mm, double shielded | 20 | Chosen |

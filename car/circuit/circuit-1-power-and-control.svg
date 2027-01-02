@@ -1,25 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1960" width="1080" height="1960" font-family="Arial, Helvetica, sans-serif" role="img"><title>Power and control wiring of the RC car</title><rect width="100%" height="100%" fill="#fff"/><text x="40" y="62" font-size="46" fill="#1b1f24" text-anchor="start" font-weight="700">1. Power and control</text>
-<text x="40" y="104" font-size="28" fill="#555" text-anchor="start" font-weight="400">Dashed boxes are not chosen yet. Check their own labels.</text>
+<text x="40" y="104" font-size="28" fill="#555" text-anchor="start" font-weight="400">Dashed boxes and the ESP32 board are not chosen yet.</text>
 <rect x="40" y="140" width="260" height="190" rx="14" fill="#fdf1e3" stroke="#444" stroke-width="4"/>
 <text x="170" y="200" font-size="36" fill="#1b1f24" text-anchor="middle" font-weight="700">Battery</text>
 <text x="170" y="242" font-size="30" fill="#1b1f24" text-anchor="middle" font-weight="400">2S LiPo</text>
 <text x="170" y="282" font-size="30" fill="#1b1f24" text-anchor="middle" font-weight="400">7.4 V</text>
-<rect x="460" y="140" width="270" height="190" rx="14" fill="#eef3fb" stroke="#444" stroke-width="4" stroke-dasharray="14 9"/>
+<rect x="460" y="140" width="270" height="190" rx="14" fill="#eef3fb" stroke="#444" stroke-width="4"/>
 <text x="595" y="200" font-size="34" fill="#1b1f24" text-anchor="middle" font-weight="700">Motor</text>
 <text x="595" y="238" font-size="34" fill="#1b1f24" text-anchor="middle" font-weight="700">controller</text>
-<text x="595" y="282" font-size="30" fill="#1b1f24" text-anchor="middle" font-weight="400">(ESC)</text>
-<rect x="850" y="140" width="190" height="190" rx="14" fill="#eef3fb" stroke="#444" stroke-width="4" stroke-dasharray="14 9"/>
+<text x="595" y="276" font-size="28" fill="#1b1f24" text-anchor="middle" font-weight="400">(ESC)</text>
+<text x="595" y="312" font-size="28" fill="#1b1f24" text-anchor="middle" font-weight="400">QuicRun 1060</text>
+<rect x="850" y="140" width="190" height="190" rx="14" fill="#eef3fb" stroke="#444" stroke-width="4"/>
 <text x="945" y="225" font-size="34" fill="#1b1f24" text-anchor="middle" font-weight="700">Motor</text>
-<text x="945" y="265" font-size="28" fill="#1b1f24" text-anchor="middle" font-weight="400">3650</text>
+<text x="945" y="265" font-size="28" fill="#1b1f24" text-anchor="middle" font-weight="400">550 brushed</text>
+<text x="945" y="301" font-size="28" fill="#1b1f24" text-anchor="middle" font-weight="400">21T</text>
 <polyline points="300,190 460,190" fill="none" stroke="#222" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="300,270 460,270" fill="none" stroke="#d22f27" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="312" y="176" font-size="34" fill="#1b1f24" text-anchor="start" font-weight="700">−</text>
 <text x="312" y="256" font-size="34" fill="#d22f27" text-anchor="start" font-weight="700">+</text>
 <text x="430" y="232" font-size="26" fill="#555" text-anchor="end" font-weight="400">T-plug</text>
-<polyline points="730,185 850,185" fill="none" stroke="#1f6fd1" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="730,235 850,235" fill="none" stroke="#1f6fd1" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="730,285 850,285" fill="none" stroke="#1f6fd1" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="790" y="165" font-size="26" fill="#555" text-anchor="middle" font-weight="400">3 wires</text>
+<polyline points="730,200 850,200" fill="none" stroke="#1f6fd1" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="730,270 850,270" fill="none" stroke="#1f6fd1" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="790" y="165" font-size="26" fill="#555" text-anchor="middle" font-weight="400">2 wires</text>
 <rect x="330" y="485" width="280" height="865" rx="14" fill="#20303f" stroke="#20303f" stroke-width="4"/>
 <rect x="400" y="498" width="140" height="36" fill="#9aa7b3"/>
 <text x="470.0" y="525" font-size="24" fill="#20303f" text-anchor="middle" font-weight="400">antenna</text>
@@ -109,10 +110,10 @@
 <polyline points="650,330 650,370 960,370 960,1480" fill="none" stroke="#d22f27" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="695,330 695,345" fill="none" stroke="#222" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="695,330 695,350 1020,350 1020,1600" fill="none" stroke="#222" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="700" y="410" font-size="28" fill="#d22f27" text-anchor="start" font-weight="400">5 to 6 V output</text>
+<text x="700" y="410" font-size="28" fill="#d22f27" text-anchor="start" font-weight="400">6 V output</text>
 <text x="700" y="444" font-size="26" fill="#555" text-anchor="start" font-weight="400">of the controller</text>
 <text x="676" y="720" font-size="26" fill="#c98a00" text-anchor="start" font-weight="400">signal</text>
-<rect x="720" y="820" width="190" height="200" rx="14" fill="#fff8e1" stroke="#444" stroke-width="4"/>
+<rect x="720" y="820" width="190" height="200" rx="14" fill="#fff8e1" stroke="#444" stroke-width="4" stroke-dasharray="14 9"/>
 <text x="815" y="890" font-size="30" fill="#1b1f24" text-anchor="middle" font-weight="700">Steering</text>
 <text x="815" y="926" font-size="30" fill="#1b1f24" text-anchor="middle" font-weight="700">servo</text>
 <text x="815" y="964" font-size="26" fill="#555" text-anchor="middle" font-weight="400">996R</text>
@@ -141,7 +142,7 @@
 <polyline points="665,1552 735,1552" fill="none" stroke="#222" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="640" y="1522" font-size="34" fill="#d22f27" text-anchor="end" font-weight="700">+</text>
 <text x="752" y="1550" font-size="28" fill="#1b1f24" text-anchor="start" font-weight="400">1000 µF capacitor</text>
-<text x="330" y="1462" font-size="28" fill="#d22f27" text-anchor="start" font-weight="700">+ 5 to 6 V</text>
+<text x="330" y="1462" font-size="28" fill="#d22f27" text-anchor="start" font-weight="700">+ 6 V</text>
 <text x="330" y="1586" font-size="28" fill="#222" text-anchor="start" font-weight="700">GND (shared minus)</text>
 <text x="40" y="1672" font-size="34" fill="#1b1f24" text-anchor="start" font-weight="700">Rules</text>
 <text x="40" y="1720" font-size="30" fill="#1b1f24" text-anchor="start" font-weight="400">• Every GND must be connected together.</text>

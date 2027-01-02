@@ -1,6 +1,6 @@
 # RC car
 
-A low-budget RC car for smooth asphalt, driven with a PS5 controller. This file lists only decisions that have been made, plus the current circuit draft.
+A low-budget RC car with suspension and adjustable ride height, driven with a PS5 controller. This file lists only decisions that have been made, plus the current circuit draft.
 
 ## Design decisions
 
@@ -9,7 +9,9 @@ A low-budget RC car for smooth asphalt, driven with a PS5 controller. This file 
 | Order of work | The car comes first. A drone follows later |
 | Cost | Low budget. New features are added only if they cost little extra |
 | Electronics | Should carry over to the drone where possible |
-| Driving surface | Mostly smooth asphalt |
+| Driving surface | Not limited to asphalt |
+| Suspension | Yes, for smoother and safer driving |
+| Ride height | Adjustable |
 | Design approach | Choose parts that can be bought first, then design the car around their real sizes |
 | Construction | As much as possible is 3D printed. Bought metal parts are used where strength matters |
 | Printer | Bambu Lab A1, 256 × 256 × 256 mm build volume |
@@ -36,7 +38,7 @@ Zeee 2S LiPo with a hard case, sold as a pack of two. The values come from the s
 
 ### Charger
 
-SkyRC B6neo 2, grey (SK100225-02). It is powered by an existing 100 W USB-C charger. The values come from a shop listing.
+SkyRC B6neo 2, already bought. It is powered by an existing 100 W USB-C charger. The values come from a shop listing.
 
 | Property | Value |
 |---|---|

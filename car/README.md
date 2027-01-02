@@ -11,7 +11,7 @@ A low-budget RC car with suspension and adjustable ride height, driven with a PS
 | Electronics | Should carry over to the drone where possible |
 | Driving surface | Not limited to asphalt |
 | Suspension | Yes, for smoother and safer driving |
-| Ride height | Adjustable |
+| Ride height | Adjustable by hand for now |
 | Design approach | Choose parts that can be bought first, then design the car around their real sizes |
 | Construction | As much as possible is 3D printed. Bought metal parts are used where strength matters |
 | Printer | Bambu Lab A1, 256 × 256 × 256 mm build volume |

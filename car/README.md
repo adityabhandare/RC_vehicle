@@ -12,9 +12,12 @@ A low-budget RC car with suspension and adjustable ride height, driven with a PS
 | Driving surface | Not limited to asphalt |
 | Drive | Rear-wheel drive |
 | Drivetrain | Driveshafts and differential are self-designed and 3D printed |
+| Axles and steering rods | 3D printed |
 | Suspension | Yes, for smoother and safer driving |
+| Shock absorbers | Self-made. Only the springs are bought |
 | Ride height | Adjustable by hand for now |
 | Design approach | Choose parts that can be bought first, then design the car around their real sizes |
+| Make or buy | Strong preference for building parts from scratch instead of buying them, wherever that is reasonable |
 | Construction | As much as possible is 3D printed. Bought metal parts are used where strength matters |
 | Printer | Bambu Lab A1, 256 × 256 × 256 mm build volume |
 | Control | PS5 controller |
@@ -30,7 +33,7 @@ A dedicated radio is planned for later.
 
 ## Circuit
 
-This is a working draft and has not been built or tested. Of the parts shown, only the battery, motor and ESC are chosen. The others, and the pins and component values, can still change.
+This is a working draft and has not been built or tested. Of the parts shown, only the motor and ESC are chosen. The battery is being replaced. The others, and the pins and component values, can still change.
 
 ![Power and control wiring](circuit/circuit-1-power-and-control.svg)
 

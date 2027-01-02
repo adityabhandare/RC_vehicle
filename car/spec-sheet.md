@@ -8,7 +8,7 @@ Values come from the sellers' listings unless a source is linked. Values marked 
 
 | Part | Model | Key specs |
 |---|---|---|
-| [Battery](#battery) | Zeee 2S LiPo, hard case | 7.4 V, 6200 mAh, T-plug |
+| [Battery](#battery) | Being replaced | To be added |
 | [Battery charger](#battery-charger) | SkyRC B6neo 2 | 1S to 6S, 80 W over USB-C |
 | [Motor](#motor) | Tamiya 54358 RS-540 Torque Tuned | Brushed, 25T, 16,000 rpm, 10 A |
 | [Motor controller (ESC)](#motor-controller-esc) | Hobbywing QuicRun 1060, T-plug version | 60 A, 2S to 3S, 6 V 3 A output |
@@ -23,9 +23,10 @@ Values come from the sellers' listings unless a source is linked. Values marked 
 
 | Parts | Issue | What to do |
 |---|---|---|
-| Bearings and wheels | The bearings have a 5 mm hole, the wheels a 4 mm axle hole | Use axles that are 5 mm thick at the bearings with an M4 thread at the wheel, or drill the wheels to 5 mm |
-| Charger and battery | The battery has a T-plug. The charger's output is probably XT60, but no source for this model confirms it | Check the charger's output, then buy the matching adapter |
-| Charger and battery balance plug | The type of balance plug is not confirmed on either side | Compare both when they arrive |
+| New battery | Its plug, size and currents have not been checked against the other parts | Check them before buying |
+| Axles, bearings and wheels | The axles will be 3D printed. The bearings have a 5 mm hole and the wheels a 4 mm hole, and a printed axle that thin may break | Settle the axle design before ordering the bearings, because a thicker axle needs larger ones |
+| Charger and battery plugs | The charger's output is probably XT60, but no source for this model confirms it | Check the charger's output and the new battery's plug, then buy an adapter if they differ |
+| Charger and battery balance plugs | The type of balance plug is not confirmed on either side | Compare both when they arrive |
 | Motor and ESC plugs | The ESC has 4 mm sockets. The size of the motor's plugs is not known | Compare them, and solder on 4 mm plugs if needed |
 | Motor and full battery | A full 2S battery has 8.4 V. Tamiya Germany allows that, but Tamiya Japan gives 7.2 V as the upper limit | Limit full throttle in the program, and check the motor's temperature on the first drives |
 | Motor and 3S batteries | The ESC accepts 3S, but the voltage is too high for the motor | Use 2S batteries only |
@@ -35,15 +36,14 @@ Values come from the sellers' listings unless a source is linked. Values marked 
 
 | Parts | Why |
 |---|---|
-| Battery and ESC | Both have a T-plug, and the ESC accepts 2S |
 | Motor and ESC | The ESC allows 540 motors from 12T on 2S, and this is a 540 motor with 25T. It draws 10 A at the recommended load, and the ESC is rated for 60 A |
-| Charger and battery | Charging at 6.2 A, the battery's 1C rate, needs about 52 W (calculated). The charger can use up to 80 W over USB-C |
 | Screws and inserts | Both are M3 |
 
 ### Requirements for parts still to be chosen
 
 | Part | Must have |
 |---|---|
+| Battery | 2S LiPo, which suits the motor and ESC. A T-plug fits the ESC directly |
 | ESP32 board | An original ESP32, not an S3 or C3, which work with only some controllers ([Bluepad32](https://github.com/ricardoquesada/bluepad32)). Its supply input must accept the ESC's 6 V |
 | Servo | Must run on 6 V. Together, the servo, ESP32 and other electronics may draw 3 A at most |
 | Motor pinion | A hole for the motor's 3.2 mm shaft, often sold as 3.17 mm. The shaft is only 9 mm long, so the motor mount must be thin there |
@@ -51,17 +51,7 @@ Values come from the sellers' listings unless a source is linked. Values marked 
 
 ## Battery
 
-Zeee 2S LiPo with a hard case, sold as a pack of two.
-
-| Property | Value |
-|---|---|
-| Voltage | 7.4 V (2S1P), 8.4 V when full |
-| Capacity | 6200 mAh (45.88 Wh) |
-| Continuous discharge rating | 80C |
-| Highest charge current | 6.2 A (1C) |
-| Size | 138 × 47 × 25 mm |
-| Weight | 279 g each |
-| Plug | T-plug |
+The battery is being replaced. The new battery's specs will be added here once they are known.
 
 ## Battery charger
 

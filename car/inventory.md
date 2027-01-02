@@ -11,9 +11,11 @@ Parts for the [RC car](README.md) that are owned, bought or chosen.
 | Controller | PS5 controller | 1 | Owned |
 | USB-C charger | 100 W, powers the battery charger | 1 | Owned |
 | M3 screw and nut set | 500 pieces, listed below | 1 set | Owned |
+| PETG filament | For printed parts | – | Owned |
+| ABS filament | Unopened | – | Owned |
 | Battery charger | SkyRC B6neo 2 | 1 | Bought |
-| Charger adapter | XT60 to T-plug | 1 | Chosen |
-| Battery | Zeee 2S LiPo, 6200 mAh, T-plug | 2 | Chosen |
+| Charger adapter | Plugs depend on the new battery | 1 | Waiting for the battery |
+| Battery | Details of the new battery to be added | – | Being replaced |
 | Motor | Tamiya 54358 RS-540 Torque Tuned, brushed, 25T | 1 | Chosen |
 | Motor controller (ESC) | Hobbywing QuicRun 1060, T-plug version | 1 | Chosen |
 | Wheels | Pxyelec 1:10 buggy set, 90 mm, 12 mm hex | 4 | Chosen |
